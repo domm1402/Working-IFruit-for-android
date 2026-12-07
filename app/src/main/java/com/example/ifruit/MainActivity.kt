@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -92,8 +93,10 @@ private fun ContactsScreen(onCall: (String) -> Unit) {
             Modifier.fillMaxWidth().height(76.dp).background(Color.Black),
             contentAlignment = Alignment.Center
         ) {
-            Text("◒ iFruit", color = Color(0xFFE2E2E2),
-                fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                Image(painter = painterResource(id = R.drawable.ifruit_icon), contentDescription = "iFruit logo", modifier = Modifier.size(34.dp))
+                Text("iFruit", color = Color(0xFFE2E2E2), fontSize = 25.sp, fontWeight = FontWeight.SemiBold)
+            }
         }
 
         Row(
